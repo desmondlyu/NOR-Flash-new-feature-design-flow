@@ -80,6 +80,13 @@ NOR Flash 的新功能驗證通常不只是「列出幾個 command」。一份�
 
 計畫書通常輸出為單檔 HTML，可離線開啟、列印與審查。流程圖使用 HTML／SVG，不依賴 Mermaid。
 
+步驟表的寫法：
+
+- 「做什麼」寫指令序列，例如 `38h enter QPI → erase/poll/read in QPI → FFh exit QPI → erase in SPI`。
+- 「預期」只寫三件事：看到什麼、不符會怎樣、接著做什麼。
+- Flow X 依風險排高、中、低，每項附一句理由。要問 Designer 的問題集中成一張清單。
+- HTML 不放 Datasheet 章節、頁碼或 Figure 編號。設計理由需要用到某張圖時，在卡片裡重畫成 SVG。頁內編號都能在同一頁查到定義。
+
 ### `writer_program_flow_design`
 
 這是獨立的下一階段工具。它接收已確認的 HTML／Markdown 計畫，協助建立：
@@ -312,6 +319,6 @@ skill_root="$HOME/.claude/skills"        # Claude Code
 
 ## 固定範圍與閱讀規則（2026-11-14）
 
-非 whole chip array 預設採開頭第一個完整 4KB Sector、最後一個完整 64KB Block，不預設中間區，也不強制兩端同為 4KB。以主 skill「固定測試位址基準區」為準，確認容量、指令、各自等待時間、完整比對、相鄰的 Sector／Block 與保護前提。先列 address／pattern 配置，再進入流程。前言直接說驗證目的，詳細原理與來源可展開閱讀。關鍵前提、判定、觸發與停止條件不可收起或省略。每個 Flow 一句目的，操作拆短，保留設計理由供查閱。
+非 whole chip array 預設採開頭第一個完整 4KB Sector、最後一個完整 64KB Block，不預設中間區，也不強制兩端同為 4KB。以主 skill「固定測試位址基準區」為準，確認容量、指令、各自等待時間、完整比對、相鄰的 Sector／Block 與保護前提。先列 address／pattern 配置，再進入流程。前言直接說驗證目的，詳細原理可展開閱讀。規格出處只留在內部草稿與交付回覆。關鍵前提、判定、觸發與停止條件不可收起或省略。每個 Flow 一句目的，操作拆短，保留設計理由供查閱。
 
 全文採台灣工程用語，使用 polling，不自行翻成其他說法。neighboring 依粒度寫「相鄰的 Sector」「相鄰的 Block」或「相鄰的 array」。正文、口述、SVG 與輔助閱讀文字均須檢查。使用者要求標示修改時採黃底，並同步更新所有圖表與復原範圍。
