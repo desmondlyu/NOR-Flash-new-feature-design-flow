@@ -1,87 +1,114 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{產品與功能}}｜驗證計畫</title>
 <style>
 :root{font-family:'Microsoft JhengHei',system-ui,sans-serif;color:#e6ebf1;background:#0d1118;line-height:1.75}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;z-index:5;background:#0d1118f5;border-bottom:1px solid #29313c}.bar,main{max-width:1120px;margin:auto;padding:18px 24px}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand,.eyebrow{font-size:12px;letter-spacing:.13em;color:#95c7b6;font-weight:750}nav,.pager{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;color:#cbd5df;background:#18212c;border:1px solid #354251;border-radius:9px;padding:9px 15px;cursor:pointer}button[aria-current=page]{background:#a9d2c3;color:#10211c}button:disabled{opacity:.4;cursor:default}a{color:#a9d2c3}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a9d2c3;outline-offset:4px}main{padding-top:44px;padding-bottom:80px}h1{font-size:clamp(32px,5vw,62px);line-height:1.2;letter-spacing:-.04em}h2{font-size:clamp(25px,3vw,36px);line-height:1.35}h3{font-size:21px;line-height:1.45}p,li{color:#b7c1cd}.intro{border-bottom:1px solid #29313c;padding-bottom:30px}.meta{color:#91c9b6}.section{padding-top:36px}.callout,.step,details,.visual,.flow a{background:#151c25;border:1px solid #2a3541;border-radius:14px;padding:22px}.callout{border-left:3px solid #d6ab79}.step{margin-top:20px}.num{color:#95c7b6;font-weight:700;font-size:13px}.matrix,.visual{overflow:auto;max-width:100%;margin-top:18px}.matrix{border:1px solid #2a3541;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:15px;border-bottom:1px solid #2a3541;vertical-align:top;overflow-wrap:anywhere}th{background:#19232d;color:#91c9b6}td{color:#c3cbd6}tr:last-child td{border-bottom:0}.flow{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.flow a{flex:1;min-width:170px;text-decoration:none}.flow strong,.flow span{display:block}.flow .arrow{align-self:center;color:#95c7b6}.visual svg{display:block;width:100%;min-width:650px;height:auto}.node{fill:#233c36;stroke:#8fb5a5;stroke-width:2}.line{fill:none;stroke:#a9c3bb;stroke-width:2}.label{fill:#edf4ef;font:16px 'Microsoft JhengHei',sans-serif;text-anchor:middle}.caption{font-size:13px;color:#aebbc8}details{margin-top:16px}summary{cursor:pointer;font-weight:700}.pager{justify-content:space-between;margin-top:44px;border-top:1px solid #29313c;padding-top:24px}[id]{scroll-margin-top:150px}[hidden]{display:none!important}
 @media(max-width:720px){.bar{align-items:flex-start}main{padding:28px 16px 60px}.flow{flex-direction:column}.flow .arrow{transform:rotate(90deg)}.step,.callout{padding:16px}nav button{font-size:13px}}
 @media print{ :root{background:white;color:black}header,.pager,.print-button{display:none!important}main{max-width:none;padding:0}.chapter[hidden]{display:block!important}.chapter{break-before:page}.chapter:first-of-type{break-before:auto}p,li,td,.meta,.caption,.num,.eyebrow,a{color:#111}h1{font-size:28px}h2{font-size:23px}.step,.callout,.visual,details,.flow a{background:white;border-color:#888}.matrix,.visual{overflow:visible}table{min-width:0;font-size:10pt}th{color:black;background:#eee}td,th{padding:7px;border-color:#aaa}.visual svg{min-width:0}.flow{display:block}.flow a{display:block;padding:7px;margin:4px 0}.flow .arrow{display:none}tr{break-inside:avoid}h2,h3{break-after:avoid}.section{padding-top:16px}details>*{display:block!important}details::details-content{display:block!important;content-visibility:visible!important}}
-</style>
+.seq{display:inline-block;font:14px/1.8 Consolas,'Cascadia Mono','Microsoft JhengHei',monospace;color:#f3dcb8;background:#0f161e;border:1px solid #2f3b48;border-radius:8px;padding:6px 10px;white-space:normal;overflow-wrap:anywhere}.note{display:block;margin-top:6px;font-size:14px;color:#aebbc8}.exp{list-style:none;margin:0;padding:0}.exp li{margin:2px 0;color:#c3cbd6}.tag{display:inline-block;min-width:2.6em;text-align:center;font-size:12px;font-weight:750;border-radius:6px;padding:0 6px;margin-right:8px;border:1px solid}.ok{color:#9fe0bf;border-color:#3f7d63}.ng{color:#f2b09a;border-color:#8a4d3c}.go{color:#a9c8f0;border-color:#3e5f86}.risk{display:inline-block;font-weight:750;border-radius:6px;padding:0 8px;border:1px solid}.risk-h{color:#f2b09a;border-color:#8a4d3c}.risk-m{color:#f3d58f;border-color:#86703a}.risk-l{color:#a9c8f0;border-color:#3e5f86}.qlist li{margin:8px 0}.qlist li:target{outline:2px solid #d6ab79;outline-offset:4px;border-radius:6px}.redraw{margin-top:12px}.wave{fill:none;stroke:#cfe3da;stroke-width:2}.wave-key{stroke:#d6ab79;stroke-width:3;fill:none}.small{font:13px 'Microsoft JhengHei',sans-serif;fill:#aebbc8}
+@media print{.seq{color:#000;background:#f4f4f4;border-color:#999}.tag,.risk{color:#000!important;border-color:#666!important}.wave{stroke:#000}.small{fill:#333}}</style>
 </head>
 <body>
 <header><div class="bar"><span class="brand">NOR FLASH / DV PLAN</span><nav aria-label="功能章節"></nav><button class="print-button" type="button" onclick="window.print()">列印計畫</button></div></header>
 <main>
-<div class="intro"><div class="eyebrow">ENGINEERING REVIEW</div><h1>{{產品與功能}}<br>驗證計畫</h1><p><strong>驗證目的：</strong><span data-intro-field="purpose">{{最多兩句，與執行範圍合計不超過120字元}}</span></p><p><strong>執行範圍：</strong><span data-intro-field="scope">{{最多兩句，只說設備與操作範圍}}</span></p><p class="meta">{{產品料號}} · {{Datasheet 版本}} · {{計畫版本與日期}} · {{計畫與實測狀態：新計畫填待審查／未執行}}</p></div>
-<!-- 每個 Flow 的圖片、標題、圖說與表格都填入已通過雙技能改寫的定稿。新增操作節點時，建立唯一表列 id 與返回連結。依實際完整短句調整 SVG 寬度或拆圖，不以代號壓縮文字。每個功能複製一個 article，所有 id 與 href 均需使用該功能的唯一前綴。只展開已選測項。沒有已選邊界／探索時，移除 Flow X 卡片、相鄰箭頭與區塊。不要為填範本增加測項。全篇禁止使用全形分號。 -->
+<div class="intro"><div class="eyebrow">ENGINEERING REVIEW</div><h1>{{產品與功能}}<br>驗證計畫</h1><p><strong>驗證目的：</strong><span data-intro-field="purpose">{{最多兩句，與執行範圍合計不超過120字元}}</span></p><p><strong>執行範圍：</strong><span data-intro-field="scope">{{最多兩句，只說設備與操作範圍}}</span></p><p class="meta">{{產品料號}} · {{Datasheet 版本}} · {{計畫版本與日期}} · {{新計畫填：待審查／未執行}}</p></div>
+<!-- 填寫規則：
+  1. 只用同頁定義的編號：Flow 編號、步驟 1.1、X.1、問題 1。每個編號都要有 id，每個 href="#..." 都要連得到。
+  2. 不寫 Datasheet 章節號、頁碼、Figure／Table 編號、圖元素 ID、規則碼、時序符號、電路知識庫編號。
+  3. 做什麼：<code class="seq"> 內用 → 串指令序列。序列說不清的條件才加 <span class="note">。
+  4. 預期：ul.exp 三行，看到／不符／接著。不重述做什麼欄的指令。
+  5. 設計理由用到 Datasheet 的圖時，把圖重繪成 SVG 或內嵌截圖放進 details，不只寫圖號。
+  6. 每個功能複製一個 article，id 與 href 用該功能的唯一前綴。沒有已選探索時刪掉 Flow X 與它的總覽卡片。不為填範本增加測項。全篇不用全形分號。 -->
 <article class="chapter" id="feature-1" data-title="{{功能名稱}}">
-<!-- 區塊 1 [REQUIRED]：功能概念與執行前提（不寫教材式導讀，完整規格條文收進 details） -->
+
+<!-- 區塊 1 [REQUIRED]：概念 -->
 <section class="section"><div class="eyebrow">01 / CONCEPT</div><h2>功能概念與執行前提</h2>
-<aside class="callout"><h3>執行前要知道的事</h3><ul><li>{{會修改的位址範圍、設定與不可逆操作}}</li><li>{{排除高頻與外部 RESET／HOLD／WP 控制，Software Reset 優先}}</li></ul></aside>
+<aside class="callout"><h3>執行前要知道的事</h3><ul><li>{{會改到的位址範圍、設定與不可逆操作}}</li><li>{{排除高頻與外部 /RESET、/HOLD、/WP 控制，用 Software Reset 復原}}</li></ul></aside>
+
+<!-- [CONDITIONAL] 架構依據：Datasheet 有方塊圖或功能流程圖時才放。沒有就刪掉 h3、說明、figure 與對照表 -->
+<h3>架構依據</h3>
+<p>{{一句話：這張圖依 Datasheet 方塊圖重繪，粗框是待測指令經過的方塊。未取得方塊圖時改寫已搜尋位置}}</p>
+<figure class="visual" id="feature-1-arch-path"><figcaption>{{待測指令經過的方塊，依 Datasheet 重繪，僅示意}}</figcaption><svg viewBox="0 0 1000 160" role="img" aria-labelledby="feature-1-arch-path-title"><title id="feature-1-arch-path-title">{{指令路徑簡圖}}</title><desc>{{經過的方塊與觀察點}}</desc><defs><marker id="feature-1-arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a9c3bb"/></marker></defs><path class="line" d="M230 80 H295" marker-end="url(#feature-1-arch-arrow)"/><path class="line" d="M530 80 H595" marker-end="url(#feature-1-arch-arrow)"/><rect class="node" x="10" y="40" width="220" height="80" rx="10" style="stroke-width:4"/><text class="label" x="120" y="76">{{中文說明}}</text><text class="small" x="120" y="100" text-anchor="middle">{{英文原名}}</text><rect class="node" x="300" y="40" width="230" height="80" rx="10" style="stroke-width:4"/><text class="label" x="415" y="76">{{中文說明}}</text><text class="small" x="415" y="100" text-anchor="middle">{{英文原名}}</text><rect class="node" x="600" y="40" width="380" height="80" rx="10" style="stroke-dasharray:6 4"/><text class="label" x="790" y="86">{{方塊圖沒畫出的單元或觀察點}}</text></svg></figure>
+<div class="matrix"><table><thead><tr><th>方塊</th><th>這裡出錯會看到什麼</th><th>由哪一步驗證</th></tr></thead><tbody><tr><td>{{中文說明＋英文原名}}</td><td>{{讀回值或狀態的差異}}</td><td><a href="#feature-1-flow-1-row">{{Flow 1 · 1.1}}</a></td></tr></tbody></table></div>
+
 <h3>產品狀態行為</h3>
 <ul><li>{{核心規則 1：合法條件與行為}}</li><li>{{核心規則 2：禁止行為或未知狀態處理}}</li></ul>
-<figure class="visual"><figcaption>功能狀態與觀察點</figcaption><svg viewBox="0 0 900 160" role="img" aria-labelledby="feature-1-state-title"><title id="feature-1-state-title">{{功能狀態示意標題}}</title><defs><marker id="feature-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a9c3bb"/></marker></defs><rect class="node" x="20" y="55" width="250" height="70" rx="10"/><rect class="node" x="630" y="55" width="250" height="70" rx="10"/><path class="line" d="M270 90 H625" marker-end="url(#feature-1-arrow)"/><text class="label" x="145" y="96">{{初始狀態}}</text><text class="label" x="450" y="65">{{指令與條件}}</text><text class="label" x="755" y="96">{{操作後狀態}}</text></svg><p class="caption">{{依規格補齊正常、拒絕／忽略及待確認分支}}</p></figure>
-<details><summary>規格規則與來源</summary><ul><li>{{規格條文、章節頁碼與保護前提}}</li></ul></details>
+<figure class="visual"><figcaption>功能狀態與觀察點</figcaption><svg viewBox="0 0 900 160" role="img" aria-labelledby="feature-1-state-title"><title id="feature-1-state-title">{{功能狀態示意標題}}</title><defs><marker id="feature-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a9c3bb"/></marker></defs><rect class="node" x="20" y="55" width="250" height="70" rx="10"/><rect class="node" x="630" y="55" width="250" height="70" rx="10"/><path class="line" d="M270 90 H625" marker-end="url(#feature-1-arrow)"/><text class="label" x="145" y="96">{{初始狀態}}</text><text class="label" x="450" y="65">{{指令與條件}}</text><text class="label" x="755" y="96">{{操作後狀態}}</text></svg><p class="caption">{{實線是規格明訂，虛線是推演或待確認}}</p></figure>
+<details><summary>規則全文</summary><ul><li>{{白話寫出規則與保護前提，不附章節頁碼}}</li></ul></details>
 </section>
 
-<!-- 區塊 2 [REQUIRED]：位址與資料配置 -->
+<!-- 區塊 2 [REQUIRED]：配置 -->
 <section class="section"><div class="eyebrow">02 / ADDRESS &amp; PATTERN</div><h2>位址與資料配置</h2>
-<p>{{本計畫採用的固定基準區或例外配置、操作影響範圍與讀回觀察範圍}}</p>
-<div class="matrix"><table><thead><tr><th>基準角色／區域</th><th>確切十六進位範圍、單位大小與依據</th><th>測試資料與判別用途</th></tr></thead><tbody><tr><td>{{第一個 4KB Sector／最後一個 64KB Block}}</td><td>{{確切十六進位位址範圍、單位大小與算式或規格依據}}</td><td>{{測試資料與如何分辨指令有無執行}}</td></tr><tr><td>{{相鄰的 Sector／Block}}</td><td>{{確切十六進位位址範圍、單位大小與對照關係}}</td><td>{{可區分資料與波及檢查方法}}</td></tr></tbody></table></div>
-<ul><li>{{共用指令條件、polling 暫存器與超時上限依據（超過三項用清單）}}</li></ul>
+<p>{{一句話：採用的固定基準區或例外配置}}</p>
+<div class="matrix"><table><thead><tr><th>區域</th><th>確切範圍與大小</th><th>測試資料與用途</th></tr></thead><tbody><tr><td>{{第一個 4KB Sector／最後一個 64KB Block}}</td><td>{{確切十六進位範圍、單位大小與算式}}</td><td>{{測試資料與如何分辨指令有沒有執行}}</td></tr><tr><td>{{相鄰的 Sector／Block}}</td><td>{{確切十六進位範圍、單位大小}}</td><td>{{對照資料與波及檢查方法}}</td></tr></tbody></table></div>
+<h3>共用條件</h3>
+<ul><li>{{共用指令與等待，例如 <code class="seq">05h polling BUSY=0，上限 400 ms</code>}}</li></ul>
 </section>
 
-<!-- 區塊 3 [REQUIRED]：測試流程（每個 Flow SVG 僅放關鍵字，總字數建議 <= 80 字元） -->
-<section class="section"><div class="eyebrow">03 / WALKTHROUGH</div><h2>測試流程總覽</h2>
-<p>{{Flow 順序、前置失敗停測與未知狀態復原規則}}</p>
-<div class="flow" aria-label="測試流程總覽"><a href="#feature-1-flow-0"><strong>Flow 0 · 預檢</strong><span>建立已知起始狀態</span></a><span class="arrow" aria-hidden="true">→</span><a href="#feature-1-flow-1"><strong>Flow 1 · {{功能階段}}</strong><span>{{階段目的}}</span></a><span class="arrow" aria-hidden="true">→</span><a href="#feature-1-flow-x"><strong>Flow X · 邊界與探索</strong><span>區分規格與待確認</span></a><span class="arrow" aria-hidden="true">→</span><a href="#feature-1-restore"><strong>復原</strong><span>檢查結束狀態</span></a></div>
+<!-- 區塊 3 [REQUIRED]：流程 -->
+<section class="section"><div class="eyebrow">03 / WALKTHROUGH</div><h2>測試流程</h2>
+<p>{{一句話：前置失敗就停測，掉進未知狀態先復原}}</p>
+<div class="flow" aria-label="測試流程總覽"><a href="#feature-1-flow-0"><strong>Flow 0 · 預檢</strong><span>建立已知起始狀態</span></a><span class="arrow" aria-hidden="true">→</span><a href="#feature-1-flow-1"><strong>Flow 1 · {{功能階段}}</strong><span>{{階段目的}}</span></a><span class="arrow" aria-hidden="true">→</span><a href="#feature-1-flow-x"><strong>Flow X · 探索</strong><span>依風險排序</span></a><span class="arrow" aria-hidden="true">→</span><a href="#feature-1-restore"><strong>復原</strong><span>確認結束狀態</span></a></div>
 
-<div class="step" id="feature-1-flow-0"><span class="num">FLOW 0</span><h3>唯讀初值、判定與前置資料</h3><p class="flow-purpose">{{一句目的，不加背景鋪陳}}</p><p class="flow-preconditions">{{必要前提、觸發及停止條件}}</p>
-<figure class="visual" id="feature-1-flow-0-diagram"><figcaption>{{Flow 0 名稱與確切位址}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-flow-0-diagram-title"><title id="feature-1-flow-0-diagram-title">{{Flow 0 簡圖}}</title><desc>{{起始資料、關鍵操作與失敗停止方向}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{位址與起始狀態}}</text><a href="#feature-1-flow-0-row" aria-label="{{前往 Flow 0 測項表列}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{指令與條件}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{成功：讀回確認}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{失敗：停測排查}}</text></svg></figure>
-<div class="matrix"><table><thead><tr><th>步驟</th><th>做什麼</th><th>預期</th></tr></thead><tbody><tr id="feature-1-flow-0-row"><td>0.1<br><a href="#feature-1-flow-0-diagram">返回示意圖</a></td><td>{{記錄起始事件與等待條件。確認讀取有效後，唯讀保存原始資料及狀態}}</td><td>{{列出讀回範圍、初始值或合法狀態、讀取有效條件與規格依據}}</td></tr><tr id="feature-1-flow-0-row-2"><td>0.2<br><a href="#feature-1-flow-0-diagram">返回示意圖</a></td><td>{{比對原始讀值與規格。確認測試前提及操作授權}}</td><td>{{列出放行、停止或未驗證條件}}</td></tr><tr id="feature-1-flow-0-row-3"><td>0.3<br><a href="#feature-1-flow-0-diagram">返回示意圖</a></td><td>{{唯讀初值判定及執行前提通過後，建立並獨立讀回測試資料}}</td><td>{{列出讀回對象、範圍、期望資料值、規格依據與不符處置（無獨立觀察值時標明由哪個後續步驟驗證）}}</td></tr></tbody></table></div>
-<details><summary>設計理由</summary><p>{{REQUIRED：2–3 句說明情境依據與不可取代性}}</p></details>
+<div class="step" id="feature-1-flow-0"><span class="num">FLOW 0</span><h3>預檢與初值</h3><p class="flow-purpose">{{一句目的}}</p><p class="flow-preconditions">{{必要前提與停止條件}}</p>
+<figure class="visual" id="feature-1-flow-0-diagram"><figcaption>{{Flow 0 名稱與確切位址}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-flow-0-diagram-title"><title id="feature-1-flow-0-diagram-title">{{Flow 0 簡圖}}</title><desc>{{起始資料、關鍵操作與失敗方向}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{位址與起始狀態}}</text><a href="#feature-1-flow-0-row" aria-label="{{前往 Flow 0 步驟 0.1}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{指令}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{通過：讀回值}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{失敗：停測}}</text></svg></figure>
+<div class="matrix"><table><thead><tr><th>步驟</th><th>做什麼</th><th>預期</th></tr></thead><tbody>
+<tr id="feature-1-flow-0-row"><td>0.1<br><a href="#feature-1-flow-0-diagram">回圖</a></td><td><code class="seq">{{例：9Fh 讀 3 bytes → 05h 讀 SR1}}</code></td><td><ul class="exp"><li><span class="tag ok">看到</span>{{例：EFh 70h 20h，BUSY=0}}</li><li><span class="tag ng">不符</span>{{例：全 FFh → 晶片沒輸出，結果無效}}</li><li><span class="tag go">接著</span>{{例：通過往 0.2，不符停測查治具}}</li></ul></td></tr>
+<tr id="feature-1-flow-0-row-2"><td>0.2<br><a href="#feature-1-flow-0-diagram">回圖</a></td><td><code class="seq">{{唯讀保存原始資料的序列}}</code></td><td><ul class="exp"><li><span class="tag ok">看到</span>{{讀回範圍與合法值}}</li><li><span class="tag ng">不符</span>{{代表什麼}}</li><li><span class="tag go">接著</span>{{放行或停止}}</li></ul></td></tr>
+<tr id="feature-1-flow-0-row-3"><td>0.3<br><a href="#feature-1-flow-0-diagram">回圖</a></td><td><code class="seq">{{建立測試資料的序列}}</code><span class="note">{{只在序列說不清時補一句}}</span></td><td><ul class="exp"><li><span class="tag ok">看到</span>{{讀回資料}}</li><li><span class="tag ng">不符</span>{{前置失敗}}</li><li><span class="tag go">接著</span>{{停測或往 Flow 1}}</li></ul></td></tr>
+</tbody></table></div>
+<details><summary>設計理由</summary><p>{{2–3 句：為什麼這樣測、別的測項抓不到什麼}}</p></details>
 </div>
 
-<div class="step" id="feature-1-flow-1"><span class="num">FLOW 1</span><h3>{{功能階段與測試目的}}</h3><p class="flow-purpose">{{一句目的，不加背景鋪陳}}</p><p class="flow-preconditions">{{必要前提、觸發及停止條件}}</p>
-<figure class="visual" id="feature-1-flow-1-diagram"><figcaption>{{Flow 1 名稱與確切位址}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-flow-1-diagram-title"><title id="feature-1-flow-1-diagram-title">{{Flow 1 簡圖}}</title><desc>{{起始資料、關鍵操作與失敗停止方向}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{位址與起始狀態}}</text><a href="#feature-1-flow-1-row" aria-label="{{前往 Flow 1 測項表列}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{指令與條件}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{成功：預期結果}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{失敗：停測復原}}</text></svg></figure>
-<div class="matrix"><table><thead><tr><th>步驟</th><th>做什麼</th><th>預期</th></tr></thead><tbody><tr id="feature-1-flow-1-row"><td>1.1<br><a href="#feature-1-flow-1-diagram">返回示意圖</a></td><td>{{正驗前提、操作順序與讀回位置}}</td><td>{{列出預期值、讀回範圍、相鄰區域預期及不符處置}}</td></tr><tr id="feature-1-flow-1-row-2"><td>1.2<br><a href="#feature-1-flow-1-diagram">返回示意圖</a></td><td>{{只改一項前提的反驗操作}}</td><td>{{列出讀回對象、範圍、依規格定義的預期值與不符處置（無獨立觀察值時標明由哪個後續步驟驗證）}}</td></tr></tbody></table></div>
-<details><summary>設計理由</summary><p>{{REQUIRED：2–3 句說明情境依據與不可取代性}}</p></details>
-<aside class="callout"><h3>可能異常路徑與對應測項</h3><p>{{初始狀態 → 操作順序 → 可能異常 → 違反的規則}}</p><p><a href="#feature-1-flow-1">{{對應測項與步驟}}</a>：{{觀察值、判別方式及誤判防範（證據狀態：文件推演／實測）}}</p></aside>
-</div>
-
-<!-- [CONDITIONAL] 無已選邊界或未定義用法時，移除本 Flow X 區塊與上方 Flow X 總覽卡片 -->
-<div class="step" id="feature-1-flow-x"><span class="num">FLOW X</span><h3>邊界與 Datasheet 未定義用法</h3><p class="flow-purpose">{{一句目的，不加背景鋪陳}}</p><p class="flow-preconditions">{{必要前提、觸發及停止條件}}</p>
-<figure class="visual" id="feature-1-flow-x-diagram"><figcaption>{{Flow X 名稱與確切位址}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-flow-x-diagram-title"><title id="feature-1-flow-x-diagram-title">{{Flow X 簡圖}}</title><desc>{{邊界或未定義操作與觀察點}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{位址與狀態}}</text><a href="#feature-1-flow-x-row" aria-label="{{前往 Flow X 測項表列}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{指令與條件}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{觀察點與讀回}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{異常：Reset 復原}}</text></svg></figure>
-<div class="matrix"><table><thead><tr><th>步驟／依據</th><th>做什麼</th><th>預期／可能結果與觀察點</th><th>要問 Designer</th></tr></thead><tbody><tr id="feature-1-flow-x-row"><td>X.1 · {{規格／待確認}}<br><a href="#feature-1-flow-x-diagram">返回示意圖</a></td><td>{{操作與前提}}</td><td>{{列出讀回對象、範圍、可分辨的可能結果與觀察條件（不符或未知時寫明停止／Reset 復原）}}</td><td>{{具體指令、觀察值與問題}}</td></tr></tbody></table></div>
-<details><summary>設計理由</summary><p>{{REQUIRED：2–3 句說明探索目的與觀察重點}}</p></details>
-</div>
-
-<div class="step" id="feature-1-restore"><span class="num">RESTORE</span><h3>復原與結束狀態</h3><p class="flow-purpose">{{一句目的，不加背景鋪陳}}</p><p class="flow-preconditions">{{必要前提與救不回來時停測條件}}</p>
-<figure class="visual" id="feature-1-restore-diagram"><figcaption>{{復原範圍與結束狀態}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-restore-diagram-title"><title id="feature-1-restore-diagram-title">{{復原簡圖}}</title><desc>{{復原順序與最終讀回狀態}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{測試後狀態}}</text><a href="#feature-1-restore-row" aria-label="{{前往復原項目表列}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{復原與清除指令}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{成功：回到起測值}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{失敗：停測待排查}}</text></svg></figure>
-<div class="matrix"><table><thead><tr><th>項目</th><th>結束時應有狀態</th></tr></thead><tbody><tr id="feature-1-restore-row"><td>Main Cell<br><a href="#feature-1-restore-diagram">返回示意圖</a></td><td>{{實際預定保留或 Erase 的範圍}}</td></tr><tr id="feature-1-restore-row-2"><td>模式／保護／暫存器<br><a href="#feature-1-restore-diagram">返回示意圖</a></td><td>{{恢復起測值或指定值，不可逆者明列}}</td></tr></tbody></table></div>
-<details><summary>設計理由</summary><p>{{REQUIRED：說明為何需恢復起測狀態及未復原風險}}</p></details>
-</div>
-</section>
-
-<!-- 區塊 4 [REQUIRED]：判讀、未涵蓋與參考依據（補充候選與 CP 僅在有項目時保留） -->
-<section class="section"><div class="eyebrow">04 / INTERPRETATION &amp; SOURCES</div><h2>復原判讀、未涵蓋與參考依據</h2>
-<h3>判讀與最少紀錄項目</h3>
-<p>{{正式功能判定、前置失敗、觸發無效、未執行與待確認的區別，以及最少紀錄欄位}}</p>
-<!-- [CONDITIONAL] 無補充候選時移除整段 table，並在下方假設與未涵蓋補一句「本次無新增判別價值之補充候選」 -->
-<h3>補充候選</h3>
-<div class="matrix"><table><thead><tr><th>情境與依據</th><th>新增判別價值</th><th>納入條件</th></tr></thead><tbody><tr><td>{{有具體價值的候選}}</td><td>{{現有測項無法發現的行為}}</td><td>{{需補的依據或設備能力}}</td></tr></tbody></table></div>
-<!-- [CONDITIONAL] 未指定 CP 需求時移除整個 CP 區塊 -->
-<h3>CP 篩選建議與證據</h3>
-<div class="matrix"><table><thead><tr><th>項目與納入狀態</th><th>攔截目的</th><th>判定依據</th><th>證據與適用限制</th></tr></thead><tbody><tr><td>{{CP 候選或已選測項}}</td><td>{{製程或樣品差異的不良效果}}</td><td>{{規格或 Designer 確認要求}}</td><td>{{實測／失效案例或假設待驗證}}</td></tr></tbody></table></div>
-<h3>假設、未涵蓋範圍與待確認</h3>
-<ul><li>{{採用的假設與未涵蓋狀態／條件影響（無補充候選時於此註明）}}</li><li>{{待確認問題，沒有則明寫無}}</li></ul>
-<details><summary>規格來源與文字編輯參考</summary>
-<p>{{AI 整理的文件版本、章節／頁碼與相關測項}}</p>
-<p>方法來源：<a href="https://github.com/cursor/plugins/tree/main/pstack/skills/statechart">pstack /statechart</a>（借用狀態與異常路徑審查方法，未執行形式驗證工具）。</p>
-<p>文字編輯參考：<a href="https://github.com/Raymondhou0917/speak-human-tw">speak-human-tw</a> 與 <a href="https://github.com/danyuchn/asd-ste100-skill">asd-ste100</a>（{{填入版本／讀取日期與實際套用的規則摘要}}）。</p>
-<p class="caption">{{推演與實測範圍聲明：新計畫填文件推演、未窮舉、尚未實測}}</p>
+<div class="step" id="feature-1-flow-1"><span class="num">FLOW 1</span><h3>{{功能階段}}</h3><p class="flow-purpose">{{一句目的}}</p><p class="flow-preconditions">{{必要前提與停止條件}}</p>
+<figure class="visual" id="feature-1-flow-1-diagram"><figcaption>{{Flow 1 名稱與確切位址}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-flow-1-diagram-title"><title id="feature-1-flow-1-diagram-title">{{Flow 1 簡圖}}</title><desc>{{起始資料、關鍵操作與失敗方向}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{位址與起始狀態}}</text><a href="#feature-1-flow-1-row" aria-label="{{前往 Flow 1 步驟 1.1}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{指令}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{通過：預期結果}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{失敗：停測復原}}</text></svg></figure>
+<div class="matrix"><table><thead><tr><th>步驟</th><th>做什麼</th><th>預期</th></tr></thead><tbody>
+<tr id="feature-1-flow-1-row"><td>1.1<br><a href="#feature-1-flow-1-diagram">回圖</a></td><td><code class="seq">{{例：38h 進 QPI → Erase／polling／Read 在 QPI 下 → FFh 回 SPI → Erase 在 SPI 下}}</code></td><td><ul class="exp"><li><span class="tag ok">看到</span>{{預期讀回值與相鄰區域狀態}}</li><li><span class="tag ng">不符</span>{{會讀到什麼、代表什麼}}</li><li><span class="tag go">接著</span>{{PASS 往下，FAIL 記錄哪筆讀值並停測或復原}}</li></ul></td></tr>
+<tr id="feature-1-flow-1-row-2"><td>1.2<br><a href="#feature-1-flow-1-diagram">回圖</a></td><td><code class="seq">{{只改一項前提的反驗序列}}</code></td><td><ul class="exp"><li><span class="tag ok">看到</span>{{依規格的預期}}</li><li><span class="tag ng">不符</span>{{代表什麼}}</li><li><span class="tag go">接著</span>{{處置}}</li></ul></td></tr>
+</tbody></table></div>
+<details><summary>設計理由</summary><p>{{2–3 句：為什麼這樣測、別的測項抓不到什麼}}</p>
+<!-- 理由用到 Datasheet 的圖時保留下面這個 figure，重繪關鍵部分。沒用到圖就刪掉。 -->
+<figure class="visual redraw"><figcaption>{{這張圖要看哪裡，例：/CS 要在第 8 個時脈後拉高}}（依 Datasheet 重繪，僅示意）</figcaption><svg viewBox="0 0 900 190" role="img" aria-labelledby="feature-1-flow-1-redraw-title"><title id="feature-1-flow-1-redraw-title">{{重繪圖標題}}</title><text class="small" x="10" y="40">/CS</text><path class="wave" d="M60 30 H120 V60 H700 V30 H880"/><text class="small" x="10" y="100">CLK</text><path class="wave" d="M60 110 H140 V80 H160 V110 H180 V80 H200 V110 H220 V80 H240 V110 H260 V80 H280 V110 H300 V80 H320 V110 H340 V80 H360 V110 H380 V80 H400 V110 H880"/><text class="small" x="10" y="160">IO</text><path class="wave" d="M60 160 H140 M140 145 H400 M140 175 H400 M400 160 H880"/><text class="small" x="270" y="166" text-anchor="middle">{{opcode}}</text><path class="wave-key" d="M700 20 V180"/><text class="small" x="710" y="186">{{關鍵時點}}</text></svg></figure>
 </details>
+</div>
+
+<!-- [CONDITIONAL] 沒有已選探索時，刪掉 Flow X 區塊與總覽卡片 -->
+<div class="step" id="feature-1-flow-x"><span class="num">FLOW X</span><h3>規格沒寫的用法（依風險排序）</h3><p class="flow-purpose">{{一句目的}}</p><p class="flow-preconditions">{{必要前提。結果只記錄觀察，不判產品 FAIL}}</p>
+<figure class="visual" id="feature-1-flow-x-diagram"><figcaption>{{Flow X 名稱與確切位址}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-flow-x-diagram-title"><title id="feature-1-flow-x-diagram-title">{{Flow X 簡圖}}</title><desc>{{操作與觀察點}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{位址與狀態}}</text><a href="#feature-1-flow-x-row" aria-label="{{前往 X.1}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{指令}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{觀察點}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{異常：Reset 復原}}</text></svg></figure>
+<div class="matrix"><table><thead><tr><th>項目與風險</th><th>做什麼</th><th>可能結果與觀察點</th><th>要問 Designer</th></tr></thead><tbody>
+<tr id="feature-1-flow-x-row"><td>X.1<br><span class="risk risk-h">高</span><span class="note">{{一句風險理由，例：可能留下抹到一半的 Sector}}</span></td><td><code class="seq">{{序列}}</code></td><td><ul class="exp"><li>A：{{結果}}</li><li>B：{{結果，最需要注意的標出來}}</li><li>觀察：{{要讀哪個值}}</li><li>異常時：{{Software Reset 復原或停測}}</li></ul></td><td><a href="#feature-1-q1">問題 1</a></td></tr>
+<tr id="feature-1-flow-x-row-2"><td>X.2<br><span class="risk risk-m">中</span><span class="note">{{一句風險理由}}</span></td><td><code class="seq">{{序列}}</code></td><td><ul class="exp"><li>A：{{結果}}</li><li>B：{{結果}}</li><li>觀察：{{要讀哪個值}}</li></ul></td><td><a href="#feature-1-q2">問題 2</a></td></tr>
+</tbody></table></div>
+<details><summary>設計理由</summary><p>{{2–3 句：為什麼挑這幾項、為什麼這樣排序}}</p></details>
+</div>
+
+<div class="step" id="feature-1-restore"><span class="num">RESTORE</span><h3>復原與結束狀態</h3><p class="flow-purpose">{{一句目的}}</p><p class="flow-preconditions">{{救不回來時的停測條件}}</p>
+<figure class="visual" id="feature-1-restore-diagram"><figcaption>{{復原範圍與結束狀態}}</figcaption><svg viewBox="0 0 1000 280" role="img" aria-labelledby="feature-1-restore-diagram-title"><title id="feature-1-restore-diagram-title">{{復原簡圖}}</title><desc>{{復原順序與最終讀回}}</desc><path class="line" d="M280 90 H350 M630 90 H700 M490 130 V200 H700"/><rect class="node" x="10" y="50" width="270" height="80" rx="10"/><text class="label" x="145" y="95">{{測試後狀態}}</text><a href="#feature-1-restore-row" aria-label="{{前往復原步驟 R.1}}"><rect class="node" x="350" y="50" width="280" height="80" rx="10"/><text class="label" x="490" y="95">{{復原指令}}</text></a><rect class="node" x="700" y="50" width="280" height="80" rx="10"/><text class="label" x="840" y="95">{{通過：回到起測值}}</text><rect class="node" x="700" y="160" width="280" height="80" rx="10"/><text class="label" x="840" y="205">{{失敗：停測}}</text></svg></figure>
+<div class="matrix"><table><thead><tr><th>步驟</th><th>做什麼</th><th>預期</th></tr></thead><tbody>
+<tr id="feature-1-restore-row"><td>R.1<br><a href="#feature-1-restore-diagram">回圖</a></td><td><code class="seq">{{復原序列}}</code></td><td><ul class="exp"><li><span class="tag ok">看到</span>{{結束時應有的狀態}}</li><li><span class="tag ng">不符</span>{{代表什麼}}</li><li><span class="tag go">接著</span>{{停測待人工處理}}</li></ul></td></tr>
+</tbody></table></div>
+<details><summary>設計理由</summary><p>{{為什麼要回到起測狀態，沒復原會影響什麼}}</p></details>
+</div>
+</section>
+
+<!-- 區塊 4 [REQUIRED]：判讀 -->
+<section class="section"><div class="eyebrow">04 / INTERPRETATION</div><h2>判讀與待確認</h2>
+<h3>判讀與最少紀錄</h3>
+<ul><li>{{PASS／FAIL、前置失敗、結果無效／需重測、未執行、待確認各在什麼情況使用}}</li><li>{{每步最少要記錄哪些讀值}}</li></ul>
+<h3>待問 Designer</h3>
+<ol class="qlist"><li id="feature-1-q1"><strong>問題 1</strong>　{{具體問句：送出什麼、讀到什麼、這是設計本意嗎}}<span class="note">相關步驟：<a href="#feature-1-flow-x-row">X.1</a></span></li><li id="feature-1-q2"><strong>問題 2</strong>　{{具體問句}}<span class="note">相關步驟：<a href="#feature-1-flow-x-row-2">X.2</a></span></li></ol>
+<!-- [CONDITIONAL] 沒有補充候選時刪掉這張表，並在下方假設與未涵蓋寫「本次無新增判別價值的補充候選」 -->
+<h3>補充候選</h3>
+<div class="matrix"><table><thead><tr><th>情境</th><th>新增價值</th><th>納入條件</th></tr></thead><tbody><tr><td>{{候選}}</td><td>{{現有測項看不到的行為}}</td><td>{{要補的依據或設備能力}}</td></tr></tbody></table></div>
+<!-- [CONDITIONAL] 沒有 CP 需求時刪掉整個 CP 區塊 -->
+<h3>CP 篩選建議</h3>
+<div class="matrix"><table><thead><tr><th>項目</th><th>攔截目的</th><th>判定依據</th><th>證據狀態</th></tr></thead><tbody><tr><td>{{CP 候選}}</td><td>{{要攔的不良}}</td><td>{{規格或 Designer 確認要求}}</td><td>{{實測支持，或攔截假設待驗證}}</td></tr></tbody></table></div>
+<h3>假設與未涵蓋</h3>
+<ul><li>{{採用的假設與沒測到的狀態，各寫影響}}</li></ul>
+<p class="caption">{{新計畫填：本計畫是文件推演，尚未實測}}</p>
 </section>
 </article>
 <div class="pager"><button id="previous" type="button">← 上一章</button><button id="next" type="button">下一章 →</button></div>
