@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![DV Skill](https://img.shields.io/badge/skill-nor__flash__dv__design-blue.svg)](skills/nor_flash_dv_design/SKILL.md)
+[![Writer Skill](https://img.shields.io/badge/skill-writer__program__flow__design-green.svg)](skills/writer_program_flow_design/SKILL.md)
 
 <br>
 
@@ -19,13 +20,26 @@
 </td></tr>
 </table>
 
-### ✨ 這個 repo 把規格閱讀與測試設計整理成一份可審查的驗證計畫。
+### ✨ 這個 repo 把規格閱讀與測試設計整理成一份可審查的驗證計畫，再接著實作成 Writer 測試程式。
 
 </div>
 
 ## 30 秒上手
 
-安裝到 AI CLI 使用的 skill 是 `nor_flash_dv_design`。它依 Datasheet 設計 NOR Flash 新功能驗證，產出工程師審查用的 HTML／Markdown 計畫書，不產生程式。
+本 repo 有兩個互相接力的 skill：
+
+| Skill | 做什麼 | 產出 |
+| :-- | :-- | :-- |
+| `nor_flash_dv_design` | 依 Datasheet 設計 NOR Flash 新功能驗證 | 工程師審查用的 HTML 計畫書，不產生程式 |
+| `writer_program_flow_design` | 把計畫書實作成 Writer／Programmer 韌體的 Auto Test，並判讀實測 log | C code、測試 log 格式、結尾總表、change_log |
+
+```
+nor_flash_dv_design  ──計畫書──▶  writer_program_flow_design
+        ▲                                  │
+        └──────── 實測判讀與回填 ◀──────────┘
+```
+
+計畫書是依據來源，C code 跟隨計畫書。兩者不一致時，writer skill 會先停下來問你以哪一份為準。只需要計畫書時，安裝 `nor_flash_dv_design` 即可。
 
 `nor_flash_dv_design` 會搭配下列 skill：
 
@@ -34,19 +48,26 @@
 | `speak-human-tw`、`asd-ste100` | 寫計畫前的繁中用語與句構改寫 | 改讀原始 repo。仍讀不到必要章節時停在文字草稿 |
 | `grilling` | 出測項前的訪談問答 | 依本 repo 的 `references/design-discussion.md` 提問 |
 
+`writer_program_flow_design` 寫 log 與說明文字時同樣使用 `asd-ste100` 與 `speak-human-tw`。沒載入時，會在回覆開頭標「未套用」。
+
 ### GitHub Copilot CLI
 
 ```powershell
 git clone https://github.com/desmondlyu/NOR-Flash-new-feature-design-flow.git
 New-Item -ItemType Directory -Force $HOME\.copilot\skills | Out-Null
 Copy-Item -Recurse NOR-Flash-new-feature-design-flow\skills\nor_flash_dv_design $HOME\.copilot\skills\
+Copy-Item -Recurse NOR-Flash-new-feature-design-flow\skills\writer_program_flow_design $HOME\.copilot\skills\
 ```
 
-已安裝過的話，請看[更新已安裝版本](#更新已安裝版本)。重新開啟 Copilot CLI，輸入 `/skills`，確認 `nor_flash_dv_design` 已載入。
+已安裝過的話，請看[更新已安裝版本](#更新已安裝版本)。重新開啟 Copilot CLI，輸入 `/skills`，確認兩個 skill 都已載入。
 
 接著提供 Datasheet 路徑與目標功能：
 
 > 請使用 `nor_flash_dv_design`，讀取 `C:\work\datasheets\product.pdf`，為「功能名稱」設計工程師審查用 HTML 驗證計畫。輸出到目前專案，不產生測試程式。
+
+計畫書審查完要實作時：
+
+> 請使用 `writer_program_flow_design`，依 `〈計畫書路徑〉` 在 `〈Writer C 檔路徑〉` 實作 Auto Test。
 
 ### Codex CLI、Antigravity CLI、Claude Code
 
@@ -94,6 +115,19 @@ NOR Flash 的新功能驗證通常不只是「列出幾個 command」。一份�
 - Flow X 依風險排高、中、低，每項附一句理由。要問 Designer 的問題集中成一張清單。
 - HTML 不放 Datasheet 章節、頁碼或 Figure 編號。設計理由需要用到某張圖時，在卡片裡重畫成 SVG。頁內編號都能在同一頁查到定義。
 
+### `writer_program_flow_design`
+
+依計畫書在 Writer 韌體 C 檔實作 Auto Test：
+
+1. **流程骨架**：Flow 0 前置檢查、Flow 1～N 計畫書測項、Flow NX 邊界與未定義用法、最後一個 Flow 復原。
+2. **指令序列規則**：例如 Erase／Program 在 `Write Enable (06h)` 後緊接著送，時序窗口內不 printf。
+3. **判定引擎**：計畫書的五類判定對照成 log 顯示的 `PASS`、`FAIL`、`NOT READY`、`RETEST`、`INFO`、`ASK DESIGN`、`NOT RUN`，並定出停止規則。
+4. **log 與結尾總表**：每步印 `Do`、`Expect`、`Got`、`Result`，英文依 `asd-ste100` Strict 模式。結尾印 `TEST SUMMARY` 與 `FINAL RESULT`。
+5. **實作與驗證**：先產生 `.new` 檔並編譯，通過機械檢查後才覆蓋原檔，並追加 change_log。
+6. **實測回填**：判讀實測 log 是樣品行為、測試程式還是治具問題，再回到計畫書更新。
+
+[`references/firmware_checklist.md`](skills/writer_program_flow_design/references/firmware_checklist.md) 以 LEAPER-56 為例記錄平台限制。換平台時要逐項重新確認。
+
 ## 使用流程
 
 ### 1. 準備輸入
@@ -117,6 +151,14 @@ AI 讀完規格後，每輪列出編號題目與建議答案。回「好」等�
 
 計畫書是文件推演與工程師審查用資料，不代表已完成形式驗證或晶片實測。
 
+### 3. 實作成 Writer 測試程式
+
+改用 `writer_program_flow_design`，提供計畫書、目標 C 檔、DUT 資訊與可用的底層函式。它會編譯並做機械檢查，回覆時寫明「已編譯，未上 DUT 實測」或「已實測」。
+
+### 4. 實測回填
+
+把實測 log 貼給 `writer_program_flow_design`。它先說明哪一步、預期什麼、讀到什麼，再判斷原因。需要時回到 `nor_flash_dv_design` 更新計畫書。
+
 ## 重要邊界
 
 - **AI 提出的情境不是規格結論。** Datasheet 未定義的行為會標為待確認，不會包裝成正式 PASS。
@@ -125,7 +167,8 @@ AI 讀完規格後，每輪列出編號題目與建議答案。回「好」等�
 - **無法復原時停止相依測試。** 不會為了把流程跑完而忽略樣品狀態。
 - **CP 候選不等於量產測項。** 是否納入仍由工程、產品與量產條件共同決定。
 - **預設不排高頻與硬體腳位測試。** 高頻、外部 `/RESET`、`/HOLD`、`/WP` 與真實上下電需設備支援且使用者明確納入。
-- **不產生程式。** 本 skill 只輸出驗證計畫。
+- **計畫與程式分開。** `nor_flash_dv_design` 只輸出驗證計畫，C code 由 `writer_program_flow_design` 產生。
+- **編譯通過不等於實測通過。** Writer 程式沒上 DUT 前，結果一律標「已編譯，未上 DUT 實測」。
 
 ## 安裝
 
@@ -135,9 +178,11 @@ AI 讀完規格後，每輪列出編號題目與建議答案。回「好」等�
 
 - Git
 - 你要使用的 AI CLI
-- 本 repo 的完整 `skills/nor_flash_dv_design/` 資料夾
+- 本 repo 的完整 `skills/nor_flash_dv_design/` 資料夾，要實作 Writer 程式時再加上 `skills/writer_program_flow_design/`
 
 不要只複製 `SKILL.md`。`references/` 與 `assets/` 也要保留在同一個 skill 資料夾內。
+
+以下以 `nor_flash_dv_design` 為例。`writer_program_flow_design` 安裝到同一個 skills 目錄，路徑把資料夾名稱換掉即可，必要檔案是 `SKILL.md`、`references\firmware_checklist.md`、`references\log_format.md`。
 
 ### 安裝位置
 
@@ -280,13 +325,16 @@ skill_root="$HOME/.claude/skills"        # Claude Code
 - [測試設計檢查](skills/nor_flash_dv_design/references/test-design-review.md)
 - [HTML 輸出規範](skills/nor_flash_dv_design/references/html-output.md)
 - [HTML 計畫範本](skills/nor_flash_dv_design/assets/verification-plan-template.html)
+- [Writer Program Flow skill](skills/writer_program_flow_design/SKILL.md)
+- [Writer log 格式](skills/writer_program_flow_design/references/log_format.md)
+- [Writer 韌體檢查表](skills/writer_program_flow_design/references/firmware_checklist.md)
 - [測試用途詞彙表](GLOSSARY.md)
 
 ## 常見問題
 
 ### `nor_flash_dv_design` 會替我產生 C code 嗎？
 
-不會。它只產出工程師審查用的驗證計畫。
+不會。它只產出工程師審查用的驗證計畫。要產生 Writer C code，請在計畫書審查完後改用 `writer_program_flow_design`。
 
 ### 可以只給功能名稱，不給 Datasheet 章節嗎？
 
