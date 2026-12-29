@@ -31,10 +31,10 @@
 
 已完成 Q1–Q11 的討論，使用者以「OK」確認整體方案並授權實作。
 
-修改範圍：nor_flash_dv_design 的 SKILL.md、測試設計檢查、HTML 輸出規範及必要範本欄位，保持規則一致。另更新 README 中受本次變更影響的說明。已同步至本次核對的 .agents 與 .codex 技能位置，先備份並驗證；未修改 writer_program_flow_design。
+修改範圍：nor_flash_dv_design 的 SKILL.md、測試設計檢查、HTML 輸出規範及必要範本欄位，保持規則一致。另更新 README 中受本次變更影響的說明。已同步至本次核對的 .agents 與 .codex 技能位置，先備份並驗證。
 
 驗收重點：三種用途分開選測項；依據與推演分明；保留使用者指定條件；新增測項須有獨立判別價值；無時數預算要求；設備限制一致；CP 效果不得無證據宣稱；完整流程僅展開已選測項。未定義行為仍不得依 AI 假設判 FAIL。
 
-實際修改上述五個產品／說明檔案，另保留詞彙表、討論與驗證紀錄。兩處地端技能各四個檔案已比對 SHA-256 相符。檢查結果見 skill-update-verification.json。Writer skill 未修改。
+實際修改上述五個產品／說明檔案，另保留詞彙表、討論與驗證紀錄。兩處地端技能各四個檔案已比對 SHA-256 相符。檢查結果見 skill-update-verification.json。
 
 驗證限制：完成靜態結構、JavaScript 語法與瀏覽器基本操作檢查；尚未使用實際 Datasheet 重跑計畫，也未執行獨立 Agent 行為評測，不能宣稱已證實測項數量或量產攔截效果改善。
