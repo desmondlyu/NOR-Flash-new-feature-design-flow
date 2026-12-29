@@ -22,6 +22,8 @@ description: "Use when 依 Datasheet 設計或審查 NOR Flash 新產品、新�
 
 動筆寫任何計畫文字前，先讀 [用詞與文字](references/text-editing.md)，照它載入 `speak-human-tw` 與 `asd-ste100`。缺任何一份必讀文件時，停在文字草稿階段，不輸出正式 HTML。
 
+計畫書要轉成 Writer 韌體 C code 時，交給 `/writer_program_flow_design`。它照第 4 節的判定分類對照程式代碼，實測 log 回來後再回到本 skill 第 7 節回填。
+
 ### 檔案與讀取時機
 
 | 檔案或 skill | 何時讀取 |
@@ -180,7 +182,7 @@ Flow X（未定義用法與邊界探索）不可能窮舉。替每個候選評�
 
 Flow 0 固定依序放唯讀初值、判定與前置資料，後面依功能排各階段測試，邊界與探索可獨立成 Flow X，最後接復原階段。Flow 總數跟著功能走，不死背範例。步驟用 `1.1`、`1.2` 編號，讓 SVG 圖與表格完全對齊。
 
-判定分類只用 [測試設計檢查](references/test-design-review.md)「結果與證據」的五類：PASS／FAIL、前置失敗、結果無效／需重測、未執行、待確認。
+判定分類只用 [測試設計檢查](references/test-design-review.md)「結果與證據」的五類：PASS／FAIL、前置失敗、結果無效／需重測、未執行、待確認。下游的 `/writer_program_flow_design` 依這五類對照程式代碼。
 
 設備預檢或執行前提沒過時，判前置失敗，不算產品功能 FAIL，應直接停止相依測項並說明復原或人工排查方式。測試中途若掉進未知狀態，必須先恢復並讀回確認，才能往下跑，救不回來就停，不要在未知狀態下硬跑後續測項。
 
