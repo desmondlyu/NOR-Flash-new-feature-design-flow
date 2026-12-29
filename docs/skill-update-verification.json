@@ -5,7 +5,6 @@
   "relative_links": 3,
   "javascript_syntax": "PASS",
   "diff_check": "PASS",
-  "writer_unchanged": true,
   "backup": "Local backup created and hash-verified before synchronization; path omitted from repository record",
   "sync": {
     ".agents/skills/nor_flash_dv_design": 4,
