@@ -42,7 +42,7 @@
 ## B. 取得圖像（截圖）
 
 - **使用者已提供截圖**：直接檢視。來源記為「使用者截圖〈檔名〉，對應 Figure 〈編號〉 p.〈頁碼〉」。編號或頁碼不明時寫「待確認」。
-- **只有 PDF**：用本機可用的工具（例如 PyMuPDF）把 Figure 所在頁轉成至少 200 dpi 的影像，裁切到圖框範圍，再用影像檢視工具看。標籤太小時，放大局部再讀。
+- **只有 PDF**：把 Figure 所在頁轉成至少 200 dpi 的影像，裁切到圖框範圍，再用影像檢視工具看。標籤太小時，放大局部再讀。
 - **必須實際看到影像才轉錄連線**：只取得頁面文字時，文字可用來確認方塊或節點名稱，但連線、箭頭方向、分支、合流與迴圈一律標「待確認」。這時列出 Figure 編號、標題與頁碼，請使用者提供該圖截圖。
 - **掃描檔或模糊影像**：指出看不清楚的位置與 Figure 編號，請使用者補清晰截圖。不猜數字或標籤。
 - 不用周邊文字或常見設計補畫圖上沒有的連線。
@@ -85,33 +85,11 @@
 2. **共用方塊**：Status Register、Page Buffer、位址 Latch／Counter、High Voltage Generators 等共用方塊，只在下列任一條件成立時才排交互作用測項：
    - 條文定義兩個功能的交互行為。
    - 使用者指定。
-   - 電路知識庫指出具體風險。
 3. **Counter 類方塊**：在條文定義的計數邊界取成對位址，例如 Page 內位元組回繞、Page 或 Sector 遞增、Die 交界。預期值依條文寫，條文沒寫時列未定義。
 4. **保護類方塊**：例如 Write Protect Logic and Row Decode。保護分界兩側各取一個單位，作為位址例外配置的依據。
 5. **位址配置**：方塊圖上的 Die、Block、Sector、Security Register、SFDP 範圍，作為有效視窗與例外配置的出處。家族共用圖常列出多種容量標尺，有效視窗依本料號容量決定，不以圖上最大容量為準。
 6. **方塊圖未呈現的單元**：例如安全引擎、計數器儲存區。寫「方塊圖未呈現」，不自行補畫內部方塊，改用流程圖與條文。
 7. **不在路徑上的方塊**：不為它新增測項。
-
-方塊與知識庫的對照只當路由。知識庫的數值與行為，證據狀態最高為「假設」。`references/local-*.md` 有方塊對照表時，照表查閱。
-
-## D2. 內部路徑分歧（讀寫功能）
-
-Datasheet 的圖只畫外部看得到的流程。晶片內部的控制流程會依資料、保護狀態與時間點選擇不同路徑，這些分歧外部看不到，卻決定測項有沒有走到。待測功能是 Program、Erase、Buffer、Status Register 寫入、Lock 與保護、Password、Refresh、Suspend／Resume 或上電初始化時，做下列步驟。
-
-1. **找分歧依據**：依序使用 Datasheet 條文、使用者或 Designer 提供的說明、內部電路知識庫（有才用，位置見 `references/local-*.md`）。沒有內部資料時，依初始資料、保護狀態、Suspend 時點與模式選項推測可能的分歧，標「推測」。
-2. **列出指令的內部階段與分歧點**：階段順序只寫有依據的部分。不知道的階段寫「待確認」，不自行補齊。
-3. **列路徑分歧表**（內部草稿）：
-
-| 分歧點（內部名稱） | 外部可控條件 | 走哪條路 | 外部觀察點 | 測項或不測理由 |
-| :-- | :-- | :-- | :-- | :-- |
-
-   - 外部可控條件：初始資料、保護位元、Suspend 時點、指令順序。不能控制的分歧（例如內部 loop 次數）寫「外部不可控」，改寫觀察方式或列未涵蓋。
-   - 外部觀察點：BUSY 時間、狀態位元、Array 讀回、相鄰的 Sector 讀回。內部狀態看不到，不寫「確認進入某內部狀態」這類無法判定的預期。
-4. **對照 Datasheet 的圖**：內部資料與 Datasheet 流程圖或條文不一致時，兩者都記錄，標「待確認」，寫成待問 Designer。不拿內部資料推翻 Datasheet。
-5. **挑檢查點**：知識庫有驗證檢查點時，挑出與本功能相符的項目，依 Datasheet 改寫預期。測項錨點寫「圖元素 ID 或條文＋內部路徑分歧（假設）」。
-6. **HTML 呈現**：內部狀態編碼、訊號名、知識庫檔名、檢查點編號與設計代稱只留在草稿。HTML 改寫成白話階段名稱，放在設計理由的 details。需要圖時，把內部階段畫成簡化 SVG，標「依內部設計參考重繪，僅示意，非規格」。
-
-沒有內部知識庫時，照常依 Datasheet 圖面設計，並在回覆說明未套用。
 
 ## E. 從流程圖推出狀態與規則
 
@@ -139,8 +117,6 @@ Datasheet 的圖只畫外部看得到的流程。晶片內部的控制流程會�
 - 測項指不回任何圖元素或條文時，不進已選測項。有具體判別價值的，列為補充候選，並寫出缺少哪個錨點。
 - 同一圖元素的變化，只有判讀結果不同時才拆項。
 - 使用者指定的測項全部保留，錨點欄寫「使用者指定」。
-- 電路知識庫提出的測項，錨點欄寫對應的圖元素 ID，並註明「電路知識庫：假設」。
-- 內部路徑分歧產生的測項，錨點欄寫分歧點與對應的圖元素或條文，並註明「內部路徑：假設」。
 
 ## G. 雙向追溯矩陣
 
@@ -160,81 +136,79 @@ Datasheet 的圖只畫外部看得到的流程。晶片內部的控制流程會�
 - 設計理由用到某張圖時，把那張圖的關鍵部分重繪成 SVG 或裁切截圖，放進該 Flow 的 `<details>設計理由</details>`，不只寫圖號。
 - 圖面疑點寫成「問題 N」放進第 4 區塊的待問 Designer 清單。
 
-## 範例：使用者截圖的轉錄與推導
+## 範例：虛構圖面的轉錄與推導
 
-以下示範格式，不是任何料號的規格。截圖未標料號、版本與頁碼，正式使用時要補齊。
+以下只示範格式。功能名稱（Tag 儲存區）、指令、圖面與位址全部是虛構的，不對應任何料號或 Datasheet。實際轉錄時，來源要寫明料號、版本與頁碼。
 
-### 範例 1：Initialization Flow Diagram（RPMC）
-
-| 節點 ID | 原文標籤 | 圖面外觀 | 判讀類型 |
-| :-- | :-- | :-- | :-- |
-| I1 | Shipment Default State (RPMC un-initialized) | 灰底 | 狀態（推測） |
-| I2 | Write Root Key Register | 白底 | 操作 |
-| I3 | Read RPMC Status | 白底 | 操作 |
-| I4 | Busy Status/Status Reset | 白底 | 操作或判斷，待確認 |
-| I5 | Root Key Initialized State / Monotonic Counter Initialized State | 灰底 | 狀態（推測） |
-
-連線：I1→I2→I3→I4→I5，單一路徑，沒有分支與迴圈。
-
-推導：
-
-- 正驗：沿 I1→I5 走一次。Write Root Key Register 可能是一次性操作。是否可重寫要查條文。條文寫一次性時，依主 skill 列為不可逆，要求獨立樣品並等使用者核可。
-- 反驗：跳過 I3、I4，在狀態檢查完成前送下一個 RPMC 指令。預期依條文。
-- 反驗：在 I1（尚未寫入 Root Key）直接執行操作圖的指令，例如 Update HMAC Key Register。預期依條文。
-- 未定義：圖上沒有從 I5 回到 I2 的連線。在 I5 再送 Write Root Key Register 的反應先查條文，沒有定義時寫 U 規則並問 Designer。
-- 圖面疑點：I4 是操作還是判斷，圖上看不出，要對照 RPMC Status 欄位定義。
-
-### 範例 2：Operation Flow Diagram（RPMC）
+### 範例 1：Initialization Flow Diagram
 
 | 節點 ID | 原文標籤 | 圖面外觀 | 判讀類型 |
 | :-- | :-- | :-- | :-- |
-| O1 | RPMC Initialized State | 灰底 | 狀態（推測） |
-| O2 | Update HMAC Key Register (on every Power Up) | 白底 | 操作，附註記 |
-| O3 | Read RPMC Status | 白底 | 操作 |
-| O4 | Busy Status/Status Reset | 白底 | 操作或判斷，待確認 |
-| O5 | HMAC Key Register Initialized State | 灰底 | 狀態（推測） |
-| O6 | Request Monotonic Counter | 白底 | 操作 |
-| O7 | Read RPMC Data | 白底 | 操作 |
-| O8 | Status/Data Set | 白底 | 操作或判斷，待確認 |
-| O9 | Increment Monotonic Counter | 白底 | 操作 |
-| O10 | Read RPMC Status | 白底 | 操作 |
-| O11 | Busy Status/Status Reset | 白底 | 操作或判斷，待確認 |
+| I1 | Default State (Tag Area un-initialized) | 灰底 | 狀態（推測） |
+| I2 | Write Tag Key | 白底 | 操作 |
+| I3 | Read Tag Status | 白底 | 操作 |
+| I4 | Ready? | 菱形 | 判斷 |
+| I5 | Tag Area Initialized State | 灰底 | 狀態（推測） |
 
-連線：O1→O2→O3→O4。O5 分流成 O6→O7→O8 與 O9→O10→O11 兩支。O4、O8、O11 的出口在底部合流，再回到 O5 上方，形成迴圈。
+連線：I1→I2→I3→I4。I4「Yes」→I5，I4「No」→I3，形成重讀迴圈。
 
 推導：
 
-- 正驗：上電後走 O1→O2→O3→O4→O5。再分別走 O6 分支與 O9 分支。
-- 正驗（迴圈）：O9 分支走兩圈，再走 O6 分支讀回計數器。計數器增加的量與讀回方式依條文。
+- 正驗：沿 I1→I5 走一次。Write Tag Key 可能是一次性操作。是否可重寫要查條文。條文寫一次性時，依主 skill 列為不可逆，要求獨立樣品並等使用者核可。
+- 反驗：跳過 I3、I4，在 Ready 前送下一個 Tag 指令。預期依條文。
+- 反驗：在 I1（尚未寫入 Tag Key）直接執行操作圖的指令，例如 Unlock Tag Area。預期依條文。
+- 未定義：圖上沒有從 I5 回到 I2 的連線。在 I5 再送 Write Tag Key 的反應先查條文，沒有定義時寫 U 規則並問 Designer。
+- 圖面疑點：I4「No」的迴圈沒有畫逾時出口，要對照最長等待時間的條文。
+
+### 範例 2：Operation Flow Diagram
+
+| 節點 ID | 原文標籤 | 圖面外觀 | 判讀類型 |
+| :-- | :-- | :-- | :-- |
+| O1 | Tag Area Ready State | 灰底 | 狀態（推測） |
+| O2 | Unlock Tag Area (on every Power Up) | 白底 | 操作，附註記 |
+| O3 | Read Tag Status | 白底 | 操作 |
+| O4 | Ready? | 菱形 | 判斷 |
+| O5 | Tag Area Unlocked State | 灰底 | 狀態（推測） |
+| O6 | Write Tag Record | 白底 | 操作 |
+| O7 | Read Tag Status | 白底 | 操作 |
+| O8 | Ready? | 菱形 | 判斷 |
+| O9 | Select Tag Record | 白底 | 操作 |
+| O10 | Read Tag Data | 白底 | 操作 |
+
+連線：O1→O2→O3→O4。O4「No」→O3，「Yes」→O5。O5 分流成寫入分支 O6→O7→O8 與讀取分支 O9→O10。O8「No」→O7。O8「Yes」與 O10 的出口合流，再回到 O5 上方，形成迴圈。
+
+推導：
+
+- 正驗：上電後走 O1→O2→O3→O4→O5。再分別走寫入分支與讀取分支。
+- 正驗（迴圈）：寫入分支走兩圈，再走讀取分支讀回兩筆紀錄。紀錄的排列與讀回方式依條文。
 - 反驗：上電後跳過 O2，直接送 O6 或 O9。預期依條文。
-- 反驗：O9 分支跳過 O10、O11，在狀態檢查完成前送 O6。預期依條文。
-- 反驗：O6 分支顛倒順序，先送 O7 Read RPMC Data，再送 O6。預期依條文。
+- 反驗：寫入分支跳過 O7、O8，在 Ready 前送 O9。預期依條文。
+- 反驗：讀取分支顛倒順序，先送 O10 Read Tag Data，再送 O9。預期依條文。
 - 邊界：O2 的註記「(on every Power Up)」需要真實上下電。Software Reset 後是否要重做 O2，圖上沒有畫，查條文，沒有定義時寫 U 規則。機台不支援上下電時，列驗證缺口與補充建議。
-- 邊界：計數器上限圖上沒有畫。只有條文定義上限時才排邊界測項。
-- 未定義：圖上沒有從 O5 回到 O2 的連線。在 O5 再送 Update HMAC Key Register 的反應先查條文。
+- 邊界：紀錄筆數上限圖上沒有畫。只有條文定義上限時才排邊界測項。
+- 未定義：圖上沒有從 O5 回到 O2 的連線。在 O5 再送 Unlock Tag Area 的反應先查條文。
 - 圖面疑點：範例 1 的終點 I5 與本圖起點 O1 名稱不同，是否為同一狀態要對照條文。
 
-### 範例 3：Serial Flash Memory Block Diagram
+### 範例 3：Memory Block Diagram
 
 方塊與位址錨點（節錄）：
 
-- 方塊：SPI Command & Control Logic、Status Register、Write Control Logic、High Voltage Generators、Page Address Latch／Counter、Byte Address Latch／Counter、Write Protect Logic and Row Decode、Column Decode And 256-Byte Page Buffer。
-- 腳位：`/WP (IO2)`、`/HOLD (IO3)`、CLK、`/CS`，以及兩支資料腳位。
-- 位址：每個 Die 1024 個 64KB Block。Die 交界例如 Block 1023（03FF0000h–03FFFFFFh）與 Block 1024（04000000h–0400FFFFh）。每個 Block 分成 Sector 0–15（4KB）。
-- 其他位址空間：SFDP Register 00/000000h–00/0003FFh。Security Register 1–3 分別為 00/001000h–00/0013FFh、00/002000h–00/0023FFh、00/003000h–00/0033FFh。
+- 方塊：Command Decoder、Status Register、Write Control Logic、High Voltage Generator、Row Address Latch、Column Address Counter、Write Protect Logic and Row Decoder、Column Decoder and 128-Byte Page Buffer。
+- 腳位：CS、CLK、DI、DO、WP。
+- 位址：陣列分成兩個 Bank，交界在 `07FFFFh` 與 `080000h`。
+- 其他位址空間：Tag Area `000h–1FFh`。
 
 推導：
 
 - Program 指令路徑（依方塊圖連線整理，內部先後以條文為準）：
-  - 位址：SPI Command & Control Logic → Page Address Latch／Counter → Write Protect Logic and Row Decode → Array。
-  - 位址與資料：SPI Command & Control Logic → Byte Address Latch／Counter → Column Decode And 256-Byte Page Buffer → Array。
-  - 控制與狀態：SPI Command & Control Logic → High Voltage Generators、Status Register。
-- Byte Address Latch／Counter 加 256-Byte Page Buffer：資料超過 256 bytes 或起點未對齊 Page 時的行為，依 Page Program 條文取 Page 內邊界成對位址。
-- Page Address Latch／Counter 加 Die 分割：連續 Read 跨越 03FFFFFFh 到 04000000h 的行為，依條文決定是否列為位址例外配置。
-- Write Protect Logic and Row Decode：保護分界兩側各取一個單位。
-- SFDP 與 Security Register 是獨立位址空間：寫入 Security Register 後，讀回主陣列相同 offset，確認沒有被波及。預期依條文。
-- 方塊圖沒有 RPMC 單元。RPMC 只能錨定在 SPI Command & Control Logic 與流程圖，不自行補畫內部方塊。
-- 位址寫法「00/001000h」的「00/」意義待確認，推測為 Die 編號，要對照位址章節。
-- 圖面疑點：某個 Block 的起點與同一格右下角位址數值不連續。標待確認，以記憶體配置文字或位址表為準。
-- 圖面疑點：第二支資料腳位在截圖中標為 DI(IO1)，解析度不足以確認，要對照 Pin Description。
-- 家族共用圖：圖上同時列出 32M-bit 到 2G-bit 的容量標尺。有效視窗依本料號容量決定。
+  - 位址：Command Decoder → Row Address Latch → Write Protect Logic and Row Decoder → Array。
+  - 位址與資料：Command Decoder → Column Address Counter → Column Decoder and 128-Byte Page Buffer → Array。
+  - 控制與狀態：Command Decoder → High Voltage Generator、Status Register。
+- Column Address Counter 加 128-Byte Page Buffer：資料超過 128 bytes 或起點未對齊 Page 時的行為，依 Program 條文取 Page 內邊界成對位址。
+- Row Address Latch 加 Bank 分割：連續 Read 跨越 `07FFFFh` 到 `080000h` 的行為，依條文決定是否列為位址例外配置。
+- Write Protect Logic and Row Decoder：保護分界兩側各取一個單位。
+- Tag Area 是獨立位址空間：寫入 Tag Area 後，讀回主陣列相同 offset，確認沒有被波及。預期依條文。
+- 方塊圖沒有 Tag Key 單元。Tag 功能只能錨定在 Command Decoder 與流程圖，不自行補畫內部方塊。
+- 圖面疑點：某一格的起點與上一格的結束位址不連續。標待確認，以記憶體配置文字或位址表為準。
+- 圖面疑點：一支資料腳位的標籤解析度不足，要對照 Pin Description。
+- 家族共用圖：圖上同時列出多種容量標尺。有效視窗依本料號容量決定。
