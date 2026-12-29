@@ -1,6 +1,6 @@
 ---
 name: writer_program_flow_design
-version: 20261110_02
+version: 20261229_01
 description: 把 /nor_flash_dv_design 產出的測試計畫書（.html 或 .md 的測項表）轉成 Writer／Programmer 韌體 C code（例如 LEAPER-56 的 LP_ICIDCheck.c）的自動測試流程。範圍包含流程骨架、指令序列、判定引擎、停止規則、測試前說明與測試中 printf log 文字、結尾總表、編譯與實測回填。只要使用者提到「把測試流程寫成 C code」「Writer 測試程式」「Auto Test 選單」「printf log 看不懂」「log 格式」「測試總表」「實測 log FAIL 要查」「計畫書轉程式」，或在 /nor_flash_dv_design 之後要實作，就用這個 skill，即使使用者沒有說出 skill 名稱。
 ---
 
@@ -90,6 +90,8 @@ Software Reset 不能替代真正的上下電驗證。無法執行 Reset 或復�
 9. 正向對照失敗時，加一個診斷子程序（Detail），依序縮小原因，例如：同指令重送、換鄰近區、移除保護後重送。診斷結果符合已知的「待確認」行為時判 INFO，否則判 FAIL。
 
 ## 4. 判定引擎
+
+交接計畫 `.md` 寫的代碼（`PASS`、`FAIL`、`NOT READY`、`RETEST`、`NOT RUN`、`INFO`、`ASK DESIGN`）是 log 顯示名稱，直接沿用。
 
 計畫書代碼對到 log 顯示名稱：
 
