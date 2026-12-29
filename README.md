@@ -6,7 +6,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![DV Skill](https://img.shields.io/badge/skill-nor__flash__dv__design-blue.svg)](skills/nor_flash_dv_design/SKILL.md)
-[![Writer Skill](https://img.shields.io/badge/skill-writer__program__flow__design-green.svg)](skills/writer_program_flow_design/SKILL.md)
 
 <br>
 
@@ -20,20 +19,13 @@
 </td></tr>
 </table>
 
-### ✨ 這個 repo 把規格閱讀、測試設計與後續 Writer 實作接成一條流程。
+### ✨ 這個 repo 把規格閱讀與測試設計整理成一份可審查的驗證計畫。
 
 </div>
 
 ## 30 秒上手
 
-這個 repo 主要提供兩個可安裝到 AI CLI 的 skill：
-
-| Skill | 用途 | 產出 |
-| :-- | :-- | :-- |
-| `nor_flash_dv_design` | 依 Datasheet 設計 NOR Flash 新功能驗證 | 工程師審查用 HTML／Markdown 計畫書 |
-| `writer_program_flow_design` | 把已確認的計畫轉成 Writer／Programmer 流程 | C code、printf log、測試總表與實測回填規則 |
-
-一般使用先安裝 `nor_flash_dv_design`。只有明確要寫 Writer／Programmer C code 時，才接著使用 `writer_program_flow_design`。
+安裝到 AI CLI 使用的 skill 是 `nor_flash_dv_design`。它依 Datasheet 設計 NOR Flash 新功能驗證，產出工程師審查用的 HTML／Markdown 計畫書，不產生程式。
 
 `nor_flash_dv_design` 會搭配下列 skill：
 
@@ -102,19 +94,6 @@ NOR Flash 的新功能驗證通常不只是「列出幾個 command」。一份�
 - Flow X 依風險排高、中、低，每項附一句理由。要問 Designer 的問題集中成一張清單。
 - HTML 不放 Datasheet 章節、頁碼或 Figure 編號。設計理由需要用到某張圖時，在卡片裡重畫成 SVG。頁內編號都能在同一頁查到定義。
 
-### `writer_program_flow_design`
-
-這是獨立的下一階段工具。它接收已確認的 HTML／Markdown 計畫，協助建立：
-
-- Auto Test Flow 骨架與步驟編號
-- SPI 指令序列與狀態polling
-- 統一的 PASS／FAIL／NOT READY／RETEST 判定
-- 工程師看得懂的英文 printf log
-- `TEST SUMMARY`、`FINAL RESULT` 與 `Follow-up`
-- 編譯檢查、參考 log 與實測結果回填
-
-計畫書是依據，C code 跟隨計畫書。兩者不一致時，先停下來確認，不自行猜測哪一份才是正確版本。
-
 ## 使用流程
 
 ### 1. 準備輸入
@@ -125,7 +104,6 @@ NOR Flash 的新功能驗證通常不只是「列出幾個 command」。一份�
 - 要驗證的新功能
 - 必須保留的邊界或未定義序列
 - 是否需要列出 CP 候選
-- 是否需要接續 Writer 實作
 
 不必先整理章節與頁碼。AI 會自行查閱功能、指令、暫存器與時序；只有文件缺少、範圍不明或規格互相衝突時才詢問必要問題。
 
@@ -139,18 +117,6 @@ AI 讀完規格後，每輪列出編號題目與建議答案。回「好」等�
 
 計畫書是文件推演與工程師審查用資料，不代表已完成形式驗證或晶片實測。
 
-### 3. 確認範圍後再接 Writer
-
-只有在使用者明確要求 Writer／Programmer C code 時，才使用 `writer_program_flow_design`。它會沿用計畫中已選測項與設備限制，不會把所有候選自動展開成程式。
-
-預設範圍包括：
-
-- 合法低頻設定，不掃頻、不做 SPEED 裕量驗證
-- Software Reset、必要等待、polling、timeout 與 Reset recovery time
-- 依計畫保留正驗、反驗、邊界與未定義用法
-
-預設排除高頻、外部 RESET、`/HOLD`、`/WP` pin 與真實上下電。若設備確實支援且使用者明確納入，才擴充這些範圍。
-
 ## 重要邊界
 
 - **AI 提出的情境不是規格結論。** Datasheet 未定義的行為會標為待確認，不會包裝成正式 PASS。
@@ -158,7 +124,8 @@ AI 讀完規格後，每輪列出編號題目與建議答案。回「好」等�
 - **Software Reset 不能取代上下電驗證。** 若功能依賴真正的 Power OFF／ON，必須確認機台能力後另列範圍。
 - **無法復原時停止相依測試。** 不會為了把流程跑完而忽略樣品狀態。
 - **CP 候選不等於量產測項。** 是否納入仍由工程、產品與量產條件共同決定。
-- **Writer 不會自動產生。** 需明確要求，且必須先有可審查的計畫書。
+- **預設不排高頻與硬體腳位測試。** 高頻、外部 `/RESET`、`/HOLD`、`/WP` 與真實上下電需設備支援且使用者明確納入。
+- **不產生程式。** 本 skill 只輸出驗證計畫。
 
 ## 安裝
 
@@ -313,14 +280,13 @@ skill_root="$HOME/.claude/skills"        # Claude Code
 - [測試設計檢查](skills/nor_flash_dv_design/references/test-design-review.md)
 - [HTML 輸出規範](skills/nor_flash_dv_design/references/html-output.md)
 - [HTML 計畫範本](skills/nor_flash_dv_design/assets/verification-plan-template.html)
-- [Writer／Programmer skill](skills/writer_program_flow_design/SKILL.md)
 - [測試用途詞彙表](GLOSSARY.md)
 
 ## 常見問題
 
-### 這個 repo 會直接替我產生 C code 嗎？
+### `nor_flash_dv_design` 會替我產生 C code 嗎？
 
-不會。一般流程先產出工程師審查用計畫書。只有明確使用 `writer_program_flow_design`，才會依已確認的計畫接續設計 Writer 流程。
+不會。它只產出工程師審查用的驗證計畫。
 
 ### 可以只給功能名稱，不給 Datasheet 章節嗎？
 
@@ -332,7 +298,7 @@ skill_root="$HOME/.claude/skills"        # Claude Code
 
 ### 這份計畫書可以取代實測嗎？
 
-不行。它是規格推演與工程師審查文件，不代表 Writer 已執行，也不代表晶片已通過驗證。
+不行。它是規格推演與工程師審查文件，不代表測試已執行，也不代表晶片已通過驗證。
 
 ### 為什麼不預設加入上下電、`/HOLD` 或 `/WP` 測試？
 
